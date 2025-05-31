@@ -16,15 +16,15 @@
   <meta name="author" content="宫水三叶">
   <meta name="keywords" content="算法, 数据结构, 题解">
   
-    <meta name="description" content="题目描述这是 LeetCode 上的 1436. 旅行终点站 ，难度为 简单。 给你一份旅游线路图，该线路图中的旅行线路用数组 paths 表示，其中 paths[i] &#x3D; [cityAi, cityBi] 表示该线路将会从 cityAi 直接前往 cityBi 。请你找出这次旅行的终点站，即没有任何可以通往其他城市的线路的城市。 题目数据保证线路图会形成一条不存在循环的线路，因此恰有一个旅行终点">
+    <meta name="description" content="题目描述这是 LeetCode 上的 1436. 旅行终点站 ，难度为 简单。 给你一份旅游线路图，该线路图中的旅行线路用数组 paths 表示，其中 paths[i] &#x3D; [cityAi, cityBi] 表示该线路将会从 cityAi 直接前往 cityBi。 请你找出这次旅行的终点站，即没有任何可以通往其他城市的线路的城市。 题目数据保证线路图会形成一条不存在循环的线路，因此恰有一个旅行终点">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LC 1436. 旅行终点站">
 <meta property="og:url" content="https://sharingsource.github.io/2021/09/30/1436.%20%E6%97%85%E8%A1%8C%E7%BB%88%E7%82%B9%E7%AB%99%EF%BC%88%E7%AE%80%E5%8D%95%EF%BC%89/index.html">
 <meta property="og:site_name" content="宫水三叶的刷题日记">
-<meta property="og:description" content="题目描述这是 LeetCode 上的 1436. 旅行终点站 ，难度为 简单。 给你一份旅游线路图，该线路图中的旅行线路用数组 paths 表示，其中 paths[i] &#x3D; [cityAi, cityBi] 表示该线路将会从 cityAi 直接前往 cityBi 。请你找出这次旅行的终点站，即没有任何可以通往其他城市的线路的城市。 题目数据保证线路图会形成一条不存在循环的线路，因此恰有一个旅行终点">
+<meta property="og:description" content="题目描述这是 LeetCode 上的 1436. 旅行终点站 ，难度为 简单。 给你一份旅游线路图，该线路图中的旅行线路用数组 paths 表示，其中 paths[i] &#x3D; [cityAi, cityBi] 表示该线路将会从 cityAi 直接前往 cityBi。 请你找出这次旅行的终点站，即没有任何可以通往其他城市的线路的城市。 题目数据保证线路图会形成一条不存在循环的线路，因此恰有一个旅行终点">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-09-30T15:03:47.000Z">
-<meta property="article:modified_time" content="2022-05-18T08:28:59.253Z">
+<meta property="article:modified_time" content="2025-05-31T13:26:24.641Z">
 <meta property="article:author" content="宫水三叶">
 <meta property="article:tag" content="哈希表">
 <meta property="article:tag" content="模拟">
@@ -176,7 +176,7 @@
 </nav>
 
     <div class="banner" id="banner" parallax=true
-         style="background: url('/img/image_33.jpeg') no-repeat center center;
+         style="background: url('/img/image_v2_63.png') no-repeat center center;
            background-size: cover;">
       <div class="full-bg-img">
         <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
@@ -237,21 +237,22 @@
             
             <div class="markdown-body">
               <h3 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h3><p>这是 LeetCode 上的 <strong><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/destination-city/solution/gong-shui-san-xie-jian-dan-fang-jia-mo-n-y47c/">1436. 旅行终点站</a></strong> ，难度为 <strong>简单</strong>。</p>
-<p>给你一份旅游线路图，该线路图中的旅行线路用数组 paths 表示，其中 paths[i] = [cityAi, cityBi] 表示该线路将会从 cityAi 直接前往 cityBi 。请你找出这次旅行的终点站，即没有任何可以通往其他城市的线路的城市。</p>
+<p>给你一份旅游线路图，该线路图中的旅行线路用数组 <code>paths</code> 表示，其中 <code>paths[i] = [cityAi, cityBi]</code> 表示该线路将会从 <code>cityAi</code> 直接前往 <code>cityBi</code>。</p>
+<p>请你找出这次旅行的终点站，即没有任何可以通往其他城市的线路的城市。</p>
 <p>题目数据保证线路图会形成一条不存在循环的线路，因此恰有一个旅行终点站。</p>
 <p>示例 1：<br><figure class="highlight prolog"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs prolog">输入：paths = [[<span class="hljs-string">&quot;London&quot;</span>,<span class="hljs-string">&quot;New York&quot;</span>],[<span class="hljs-string">&quot;New York&quot;</span>,<span class="hljs-string">&quot;Lima&quot;</span>],[<span class="hljs-string">&quot;Lima&quot;</span>,<span class="hljs-string">&quot;Sao Paulo&quot;</span>]]<br><br>输出：<span class="hljs-string">&quot;Sao Paulo&quot;</span> <br><br>解释：从 <span class="hljs-string">&quot;London&quot;</span> 出发，最后抵达终点站 <span class="hljs-string">&quot;Sao Paulo&quot;</span> 。本次旅行的路线是 <span class="hljs-string">&quot;London&quot;</span> -&gt; <span class="hljs-string">&quot;New York&quot;</span> -&gt; <span class="hljs-string">&quot;Lima&quot;</span> -&gt; <span class="hljs-string">&quot;Sao Paulo&quot;</span> 。<br></code></pre></div></td></tr></table></figure><br>示例 2：<br><figure class="highlight clean"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs clean">输入：paths = [[<span class="hljs-string">&quot;B&quot;</span>,<span class="hljs-string">&quot;C&quot;</span>],[<span class="hljs-string">&quot;D&quot;</span>,<span class="hljs-string">&quot;B&quot;</span>],[<span class="hljs-string">&quot;C&quot;</span>,<span class="hljs-string">&quot;A&quot;</span>]]<br><br>输出：<span class="hljs-string">&quot;A&quot;</span><br><br>解释：所有可能的线路是：<br><span class="hljs-string">&quot;D&quot;</span> -&gt; <span class="hljs-string">&quot;B&quot;</span> -&gt; <span class="hljs-string">&quot;C&quot;</span> -&gt; <span class="hljs-string">&quot;A&quot;</span>. <br><span class="hljs-string">&quot;B&quot;</span> -&gt; <span class="hljs-string">&quot;C&quot;</span> -&gt; <span class="hljs-string">&quot;A&quot;</span>. <br><span class="hljs-string">&quot;C&quot;</span> -&gt; <span class="hljs-string">&quot;A&quot;</span>. <br><span class="hljs-string">&quot;A&quot;</span>. <br>显然，旅行终点站是 <span class="hljs-string">&quot;A&quot;</span> 。<br></code></pre></div></td></tr></table></figure><br>示例 3：<br><figure class="highlight lua"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs lua">输入：paths = <span class="hljs-string">[[&quot;A&quot;,&quot;Z&quot;]]</span><br><br>输出：<span class="hljs-string">&quot;Z&quot;</span><br></code></pre></div></td></tr></table></figure></p>
 <p>提示：</p>
 <ul>
-<li>1 &lt;= paths.length &lt;= 100</li>
-<li>paths[i].length == 2</li>
-<li>1 &lt;= cityAi.length, cityBi.length &lt;= 10</li>
-<li>cityAi != cityBi</li>
-<li>所有字符串均由大小写英文字母和空格字符组成。</li>
+<li>$1 &lt;= paths.length &lt;= 100$</li>
+<li>$paths[i].length = 2$</li>
+<li>$1 &lt;= cityAi.length, cityBi.length &lt;= 10$</li>
+<li><code>cityAi != cityBi</code></li>
+<li>所有字符串均由大小写英文字母和空格字符组成</li>
 </ul>
 <hr>
 <h3 id="模拟-哈希表"><a href="#模拟-哈希表" class="headerlink" title="模拟 + 哈希表"></a>模拟 + 哈希表</h3><p>根据题意，我们可以取一个任意城市作为起点，然后使用 $paths$ 中的路线信息开始搜索，直到当前城市无法到达下一个城市，即是答案。</p>
 <p>实现上，为了可以快速找到某个城市所能到达的城市，可以先使用哈希表对 $paths$ 中的路线信息进行预处理。</p>
-<p>代码：<br><figure class="highlight java"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs Java"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>    <span class="hljs-keyword">public</span> String <span class="hljs-title function_">destCity</span><span class="hljs-params">(List&lt;List&lt;String&gt;&gt; ps)</span> &#123;<br>        Map&lt;String, String&gt; map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();<br>        <span class="hljs-keyword">for</span> (List&lt;String&gt; p : ps) map.put(p.get(<span class="hljs-number">0</span>), p.get(<span class="hljs-number">1</span>));<br>        <span class="hljs-type">String</span> <span class="hljs-variable">ans</span> <span class="hljs-operator">=</span> ps.get(<span class="hljs-number">0</span>).get(<span class="hljs-number">0</span>);<br>        <span class="hljs-keyword">while</span> (map.containsKey(ans)) ans = map.get(ans);<br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;<br></code></pre></div></td></tr></table></figure></p>
+<p>Java 代码：<br><figure class="highlight java"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs Java"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br>    <span class="hljs-keyword">public</span> String <span class="hljs-title function_">destCity</span><span class="hljs-params">(List&lt;List&lt;String&gt;&gt; ps)</span> &#123;<br>        Map&lt;String, String&gt; map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();<br>        <span class="hljs-keyword">for</span> (List&lt;String&gt; p : ps) map.put(p.get(<span class="hljs-number">0</span>), p.get(<span class="hljs-number">1</span>));<br>        <span class="hljs-type">String</span> <span class="hljs-variable">ans</span> <span class="hljs-operator">=</span> ps.get(<span class="hljs-number">0</span>).get(<span class="hljs-number">0</span>);<br>        <span class="hljs-keyword">while</span> (map.containsKey(ans)) ans = map.get(ans);<br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;<br></code></pre></div></td></tr></table></figure><br>C++ 代码：<br><figure class="highlight c++"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs C++"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function">string <span class="hljs-title">destCity</span><span class="hljs-params">(vector&lt;vector&lt;string&gt;&gt;&amp; paths)</span> </span>&#123;<br>        unordered_map&lt;string, string&gt; map;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span>&amp; p : paths) map[p[<span class="hljs-number">0</span>]] = p[<span class="hljs-number">1</span>];<br>        string ans = paths[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>];<br>        <span class="hljs-keyword">while</span> (map.<span class="hljs-built_in">find</span>(ans) != map.<span class="hljs-built_in">end</span>()) ans = map[ans];<br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br></code></pre></div></td></tr></table></figure><br>Python  代码：<br><figure class="highlight python"><table><tr><td class="gutter hljs"><div class="hljs code-wrapper"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></div></td><td class="code"><div class="hljs code-wrapper"><pre><code class="hljs Python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:<br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">destCity</span>(<span class="hljs-params">self, paths: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">str</span>]]</span>) -&gt; <span class="hljs-built_in">str</span>:<br>        path_map = &#123;p[<span class="hljs-number">0</span>]: p[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> paths&#125;<br>        ans = paths[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]<br>        <span class="hljs-keyword">while</span> ans <span class="hljs-keyword">in</span> path_map:<br>            ans = path_map[ans]<br>        <span class="hljs-keyword">return</span> ans<br></code></pre></div></td></tr></table></figure></p>
 <ul>
 <li>时间复杂度：$O(n)$</li>
 <li>空间复杂度：$O(n)$</li>
@@ -261,6 +262,7 @@
 <p>在这个系列文章里面，除了讲解解题思路以外，还会尽可能给出最为简洁的代码。如果涉及通解还会相应的代码模板。</p>
 <p>为了方便各位同学能够电脑上进行调试和提交代码，我建立了相关的仓库：<a target="_blank" rel="noopener" href="https://github.com/SharingSource/LogicStack-LeetCode">https://github.com/SharingSource/LogicStack-LeetCode</a> 。</p>
 <p>在仓库地址里，你可以看到系列文章的题解链接、系列文章的相应代码、LeetCode 原题链接和其他优选题解。</p>
+<p>**</p>
 
             </div>
             <hr>
